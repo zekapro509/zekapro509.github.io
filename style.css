@@ -11,7 +11,6 @@ body {
     font-weight: 500;
     background-color: #ffffff;
     color: #000000;
-    /* Убираем центрирование по вертикали */
     min-height: 100vh;
     padding: 20px;
 }
@@ -59,8 +58,10 @@ p {
     text-align: center;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
+    outline: none;
 }
 
+/* Наведение мышкой — ТОЛЬКО для ПК */
 @media (hover: hover) and (pointer: fine) {
     .btn:hover,
     .news-btn:hover {
@@ -71,12 +72,13 @@ p {
     }
 }
 
+/* Нажатие пальцем на телефоне */
 .btn:active,
 .news-btn:active {
     background-color: #ffffff;
     color: #000000;
     border: 2px solid #000000;
-    transform: scale(0.97);
+    transform: scale(0.96);
 }
 
 /* ===== КНОПКА НАЗАД (ТОЛЬКО ДЛЯ ПК) ===== */
@@ -103,6 +105,7 @@ p {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     -webkit-tap-highlight-color: transparent;
     user-select: none;
+    outline: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -272,7 +275,7 @@ p {
     body {
         padding: 15px;
         padding-top: 20px;
-        min-height: auto; /* Убираем 100vh, чтобы не было скролла */
+        min-height: auto;
     }
 
     h1 {
