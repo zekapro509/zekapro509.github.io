@@ -72,6 +72,21 @@ class Frac {
     }
 }
 
+// ===== ФОРМАТИРОВАНИЕ СТЕПЕНЕЙ =====
+const SUPERSCRIPT_MAP = {
+    "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+    "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-"
+};
+
+const TO_SUPERSCRIPT = {
+    "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴",
+    "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻"
+};
+
+function toSuperscript(num) {
+    return String(num).split("").map(ch => TO_SUPERSCRIPT[ch] || ch).join("");
+}
+
 // ===== УПРОЩЕНИЕ КВАДРАТНЫХ И КУБИЧЕСКИХ КОРНЕЙ =====
 function simplifyIntSqrt(m) {
     m = BigInt(m);
@@ -304,7 +319,7 @@ class Poly {
                 if (v.startsWith(SQRT_PREFIX)) {
                     return `√${v.slice(SQRT_PREFIX.length)}`;
                 }
-                return e === 1 ? v : `${v}^${e}`;
+                return e === 1 ? v : `${v}${toSuperscript(e)}`;
             }).join("");
 
             let termStr = "";
@@ -383,11 +398,6 @@ class RatExpr {
 }
 
 // ===== ПОДГОТОВКА ВВОДА И ПАРСЕР =====
-const SUPERSCRIPT_MAP = {
-    "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
-    "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-"
-};
-
 function cleanInput(text) {
     let s = text.trim();
 
