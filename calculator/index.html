@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Алгебраический калькулятор</title>
+    <title>Проффесиональный калькулятор — TLC zekapro509</title>
     <!-- Если style.css лежит в той же папке calculator, замени ../style.css на ./style.css -->
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://pyscript.net/releases/2024.11.1/core.css">
@@ -13,7 +13,7 @@
 
     <a href="../" class="back-btn" title="Назад">←</a>
 
-    <h1>Алгебраический калькулятор</h1>
+    <h1>Проффесиональный калькулятор</h1>
     <p>Раскрывает скобки, приводит подобные, считает дроби и решает уравнения</p>
 
     <p id="status" class="loading">Загрузка Python и SymPy (5–10 сек)...</p>
@@ -35,23 +35,6 @@
             <h3>Результат</h3>
             <p id="result-text">Введи уравнение или пример выше и нажми «Решить».</p>
         </div>
-    </div>
-
-    <div class="winpe-info">
-        <div class="winpe-features">
-            <h3>Что понимает</h3>
-            <ul>
-                <li>Скобки и степени: <code>(x - 3)(x + 3)</code>, <code>x^2</code></li>
-                <li>Умножение в любом виде: <code>2x</code>, <code>2*x</code>, <code>2•x</code>, <code>2×x</code></li>
-                <li>Обыкновенные и смешанные дроби: <code>2/3 + 1 1/2</code></li>
-                <li>Деление и корни: <code>(2x + 4) : 2 = 5</code>, <code>√9</code></li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="download-section">
-        <a href="./main.py" download="main.py" class="btn">Скачать main.py</a>
-        <p class="note">Работает локально в Python 3.11+ и Pydroid 3 (требуется sympy)</p>
     </div>
 
     <script type="py" src="./main.py" config='{"packages":["sympy"]}'></script>
