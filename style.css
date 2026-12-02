@@ -1,4 +1,16 @@
-/* ===== БАЗОВЫЕ СБРОСЫ ===== */
+/* ===== ПЕРЕМЕННЫЕ И БАЗОВЫЕ СБРОСЫ ===== */
+:root {
+    --bg: #ffffff;
+    --surface: #f5f5f5;
+    --surface-code: #e8e8e8;
+    --border: #e0e0e0;
+    --text: #000000;
+    --text-muted: #333333;
+    --text-subtle: #666666;
+    --text-note: #999999;
+    --font-main: 'Google Sans', Arial, sans-serif;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,24 +19,22 @@
 
 body {
     text-align: center;
-    font-family: 'Google Sans', Arial, sans-serif;
+    font-family: var(--font-main);
     font-weight: 500;
-    background-color: #ffffff;
-    color: #000000;
-    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
     padding: 20px;
 }
 
 h1 {
-    color: #000000;
     font-weight: 700;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    margin: 20px 0;
     font-size: 36px;
 }
 
 p {
-    color: #333333;
+    color: var(--text-muted);
     line-height: 1.5;
     margin-bottom: 20px;
     font-size: 18px;
@@ -41,44 +51,45 @@ p {
 
 .btn,
 .news-btn {
-    background-color: #000000;
-    color: #ffffff;
-    border: 2px solid #000000;
-    padding: 16px 32px;
-    font-size: 24px;
-    font-family: 'Google Sans', Arial, sans-serif;
-    font-weight: 500;
-    border-radius: 90px;
-    cursor: pointer;
-    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    display: inline-block;
     width: 280px;
     max-width: 100%;
+    padding: 16px 32px;
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: 24px;
     text-decoration: none;
-    display: inline-block;
-    text-align: center;
-    -webkit-tap-highlight-color: transparent;
+    color: var(--bg);
+    background-color: var(--text);
+    border: 2px solid var(--text);
+    border-radius: 90px;
+    cursor: pointer;
     user-select: none;
-    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
 }
 
-/* Наведение мышкой — ТОЛЬКО для ПК */
 @media (hover: hover) and (pointer: fine) {
     .btn:hover,
     .news-btn:hover {
-        background-color: #ffffff;
-        color: #000000;
-        border: 2px solid #000000;
+        background-color: var(--bg);
+        color: var(--text);
         transform: scale(1.05);
     }
 }
 
-/* Нажатие пальцем на телефоне */
 .btn:active,
 .news-btn:active {
-    background-color: #ffffff;
-    color: #000000;
-    border: 2px solid #000000;
+    background-color: var(--bg);
+    color: var(--text);
     transform: scale(0.96);
+}
+
+.btn:focus-visible,
+.news-btn:focus-visible,
+.back-btn:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
 }
 
 /* ===== КНОПКА НАЗАД (ТОЛЬКО ДЛЯ ПК) ===== */
@@ -86,41 +97,38 @@ p {
     position: fixed;
     top: 20px;
     left: 20px;
-    background-color: #000000;
-    color: #ffffff;
-    border: 2px solid #000000;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    font-size: 24px;
-    cursor: pointer;
-    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
     z-index: 1000;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 50px;
+    height: 50px;
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: 24px;
     text-decoration: none;
-    font-family: 'Google Sans', Arial, sans-serif;
-    font-weight: 500;
+    color: var(--bg);
+    background-color: var(--text);
+    border: 2px solid var(--text);
+    border-radius: 50%;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
     user-select: none;
-    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .back-btn:hover {
-        background-color: #ffffff;
-        color: #000000;
-        border: 2px solid #000000;
+        background-color: var(--bg);
+        color: var(--text);
         transform: scale(1.1);
     }
 }
 
 .back-btn:active {
-    background-color: #ffffff;
-    color: #000000;
-    border: 2px solid #000000;
+    background-color: var(--bg);
+    color: var(--text);
     transform: scale(0.95);
 }
 
@@ -129,7 +137,6 @@ p {
     min-height: 200px;
     max-width: 700px;
     margin: 0 auto;
-    width: 100%;
 }
 
 .news-item {
@@ -137,32 +144,28 @@ p {
     max-width: 600px;
     margin: 20px auto;
     padding: 20px;
-    background-color: #f5f5f5;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 16px;
-    border: 1px solid #e0e0e0;
-    width: 100%;
 }
 
 .news-item h3 {
-    color: #000000;
-    margin-top: 0;
     margin-bottom: 12px;
     font-weight: 700;
     font-size: 20px;
 }
 
 .news-item p {
-    color: #333333;
-    margin: 0;
+    margin-bottom: 0;
     line-height: 1.6;
     font-size: 16px;
 }
 
 .loading {
-    color: #666666;
+    color: var(--text-subtle);
     font-style: italic;
-    animation: pulse 1.5s infinite;
     font-size: 18px;
+    animation: pulse 1.5s infinite;
 }
 
 @keyframes pulse {
@@ -174,35 +177,31 @@ p {
 .winpe-info {
     display: flex;
     justify-content: center;
-    gap: 40px;
-    margin: 30px auto;
-    max-width: 800px;
     flex-wrap: wrap;
-    width: 100%;
+    gap: 40px;
+    max-width: 800px;
+    margin: 30px auto;
 }
 
 .winpe-version,
 .winpe-features {
-    background-color: #f5f5f5;
-    padding: 25px;
-    border-radius: 20px;
-    text-align: left;
     flex: 1;
     min-width: 250px;
-    border: 1px solid #e0e0e0;
+    padding: 25px;
+    text-align: left;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
 }
 
 .winpe-version h3,
 .winpe-features h3 {
-    color: #000000;
-    margin-top: 0;
     margin-bottom: 15px;
     font-weight: 700;
     font-size: 22px;
 }
 
 .winpe-version p {
-    color: #333333;
     margin: 8px 0;
     font-size: 16px;
 }
@@ -210,53 +209,43 @@ p {
 .winpe-features ul {
     padding-left: 20px;
     list-style: none;
-    margin: 0;
 }
 
 .winpe-features li {
-    color: #333333;
-    padding: 5px 0;
     position: relative;
+    padding: 5px 0;
+    color: var(--text-muted);
     font-size: 16px;
 }
 
-.winpe-features li:before {
+.winpe-features li::before {
     content: "•";
-    color: #000000;
-    font-weight: bold;
     position: absolute;
     left: -20px;
+    font-weight: 700;
 }
 
 .download-section {
     margin: 30px 0;
     padding: 20px;
-    width: 100%;
 }
 
 .note {
-    font-size: 13px;
-    color: #999999;
     margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-note);
     font-style: italic;
 }
 
 /* ===== GPU BENCHMARK ===== */
 .container {
-    text-align: center;
-    padding: 20px;
     max-width: 500px;
     margin: 0 auto;
-    width: 100%;
+    padding: 20px;
 }
 
 .container h1 {
-    font-size: 36px;
     margin-bottom: 40px;
-}
-
-.container .btn {
-    width: 280px;
 }
 
 .container .note {
@@ -266,34 +255,73 @@ p {
     font-style: normal;
 }
 
-/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ (БЕЗ КНОПКИ НАЗАД) ===== */
+/* ===== КАЛЬКУЛЯТОР ===== */
+.calc-box {
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.calc-input {
+    width: 100%;
+    padding: 18px 24px;
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: 20px;
+    text-align: center;
+    color: inherit;
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    outline: none;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.calc-input:focus {
+    border-color: var(--text);
+    background-color: var(--bg);
+}
+
+.calc-result,
+.calc-result p {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    font-size: 18px;
+    color: var(--text);
+}
+
+.calc-features code {
+    padding: 2px 6px;
+    font-size: 14px;
+    background-color: var(--surface-code);
+    border-radius: 6px;
+}
+
+/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
 @media (max-width: 768px) {
     .back-btn {
-        display: none !important;
+        display: none;
     }
 
     body {
-        padding: 15px;
-        padding-top: 20px;
-        min-height: auto;
+        padding: 20px 15px 15px;
     }
 
     h1 {
-        font-size: 28px;
         margin-top: 10px;
         margin-bottom: 15px;
+        font-size: 28px;
     }
 
     p {
-        font-size: 16px;
         margin-bottom: 15px;
+        font-size: 16px;
     }
 
     .btn,
     .news-btn {
-        font-size: 20px;
-        padding: 14px 24px;
         width: 260px;
+        padding: 14px 24px;
+        font-size: 20px;
     }
 
     .winpe-info {
@@ -302,8 +330,8 @@ p {
 
     .winpe-version,
     .winpe-features {
-        padding: 20px;
         min-width: 100%;
+        padding: 20px;
     }
 
     .winpe-version h3,
@@ -312,8 +340,8 @@ p {
     }
 
     .news-item {
-        padding: 15px;
         margin: 15px auto;
+        padding: 15px;
     }
 
     .news-item h3 {
@@ -321,13 +349,12 @@ p {
     }
 
     .container h1 {
-        font-size: 28px;
         margin-bottom: 30px;
     }
 
-    .container .btn {
-        width: 260px;
-        font-size: 20px;
+    .calc-input {
+        padding: 14px 18px;
+        font-size: 16px;
     }
 }
 
@@ -336,78 +363,20 @@ p {
         font-size: 24px;
     }
 
-    p {
+    p,
+    .winpe-features li {
         font-size: 14px;
     }
 
     .btn,
     .news-btn {
-        font-size: 18px;
+        width: 240px;
         padding: 12px 20px;
-        width: 240px;
-    }
-
-    .container h1 {
-        font-size: 24px;
-    }
-
-    .container .btn {
-        width: 240px;
         font-size: 18px;
     }
 
     .winpe-version h3,
     .winpe-features h3 {
         font-size: 18px;
-    }
-
-    .winpe-features li {
-        font-size: 14px;
-    }
-}
-/* ===== КАЛЬКУЛЯТОР ===== */
-.calc-box {
-    max-width: 600px;
-    margin: 20px auto;
-    width: 100%;
-}
-
-.calc-input {
-    width: 100%;
-    padding: 18px 24px;
-    font-size: 20px;
-    font-family: 'Google Sans', Arial, sans-serif;
-    font-weight: 500;
-    color: #000000;
-    background-color: #f5f5f5;
-    border: 2px solid #e0e0e0;
-    border-radius: 20px;
-    outline: none;
-    text-align: center;
-    transition: border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.calc-input:focus {
-    border-color: #000000;
-    background-color: #ffffff;
-}
-
-.calc-result p {
-    white-space: pre-line;
-    font-size: 18px;
-    color: #000000;
-}
-
-.calc-features code {
-    background-color: #e8e8e8;
-    padding: 2px 6px;
-    border-radius: 6px;
-    font-size: 14px;
-}
-
-@media (max-width: 768px) {
-    .calc-input {
-        font-size: 16px;
-        padding: 14px 18px;
     }
 }
