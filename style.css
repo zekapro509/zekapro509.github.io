@@ -283,7 +283,6 @@ p {
     background-color: var(--bg);
 }
 
-.calc-result,
 .calc-result p {
     white-space: pre-line;
     overflow-wrap: anywhere;
@@ -354,9 +353,13 @@ p {
         margin-bottom: 30px;
     }
 
+    .calc-input,
+    .calc-result p {
+        font-size: 16px;
+    }
+
     .calc-input {
         padding: 14px 18px;
-        font-size: 16px;
     }
 }
 
