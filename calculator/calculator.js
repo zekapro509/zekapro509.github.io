@@ -56,6 +56,7 @@ class Frac {
     isZero() { return this.n === 0n; }
     isOne() { return this.n === 1n && this.d === 1n; }
     isInt() { return this.d === 1n; }
+    toNumber() { return Number(this.n) / Number(this.d); }
 
     toString(showMixed = false) {
         if (this.d === 1n) return this.n.toString();
@@ -71,7 +72,7 @@ class Frac {
     }
 }
 
-// ===== УПРОЩЕНИЕ КВАДРАТНЫХ КОРНЕЙ =====
+// ===== УПРОЩЕНИЕ КВАДРАТНЫХ И КУБИЧЕСКИХ КОРНЕЙ =====
 function simplifyIntSqrt(m) {
     m = BigInt(m);
     if (m < 0n) throw new Error("Корень из отрицательного числа");
@@ -95,6 +96,30 @@ function simplifyIntSqrt(m) {
         d += 2n;
     }
     return { coeff, rad };
+}
+
+function simplifyIntCbrt(m) {
+    m = BigInt(m);
+    if (m === 0n) return { coeff: 0n, rad: 1n };
+    const sign = m < 0n ? -1n : 1n;
+    let rad = bigAbs(m);
+    let coeff = 1n;
+
+    while (rad % 8n === 0n) {
+        coeff *= 2n;
+        rad /= 8n;
+    }
+
+    let d = 3n;
+    while (d * d * d <= rad) {
+        const cube = d * d * d;
+        while (rad % cube === 0n) {
+            coeff *= d;
+            rad /= cube;
+        }
+        d += 2n;
+    }
+    return { coeff: sign * coeff, rad };
 }
 
 // ===== МНОГОЧЛЕНЫ ОТ НЕСКОЛЬКИХ ПЕРЕМЕННЫХ =====
@@ -358,8 +383,19 @@ class RatExpr {
 }
 
 // ===== ПОДГОТОВКА ВВОДА И ПАРСЕР =====
+const SUPERSCRIPT_MAP = {
+    "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+    "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-"
+};
+
 function cleanInput(text) {
     let s = text.trim();
+
+    // Надстрочные степени (x², x³, x⁻²) -> x^2, x^3, x^-2
+    s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (match) => {
+        return "^" + [...match].map(ch => SUPERSCRIPT_MAP[ch]).join("");
+    });
+
     for (const mulSign of ["•", "·", "∙", "×"]) {
         s = s.replaceAll(mulSign, "*");
     }
@@ -368,9 +404,11 @@ function cleanInput(text) {
     s = s.replaceAll("х", "x").replaceAll("Х", "X")
          .replaceAll("у", "y").replaceAll("У", "Y");
 
-    // √9 -> sqrt(9), √x -> sqrt(x)
+    // √9 -> sqrt(9), √x -> sqrt(x), ∛8 -> cbrt(8)
     s = s.replace(/√\s*([0-9]+(?:[.,][0-9]+)?|[a-zA-Z])/g, "sqrt($1)");
     s = s.replaceAll("√", "sqrt");
+    s = s.replace(/∛\s*([0-9]+(?:[.,][0-9]+)?|[a-zA-Z])/g, "cbrt($1)");
+    s = s.replaceAll("∛", "cbrt");
 
     // Десятичные с запятой (0,5 -> 0.5) и смешанные дроби (1 1/2 -> (1+1/2))
     s = s.replace(/(\d),(\d)/g, "$1.$2");
@@ -396,8 +434,9 @@ function tokenize(str) {
             continue;
         }
         if (/[a-zA-Z]/.test(ch)) {
-            if (str.slice(i, i + 4).toLowerCase() === "sqrt" && !/[a-zA-Z]/.test(str[i + 4] || "")) {
-                tokens.push({ type: "FUNC", value: "sqrt" });
+            const word4 = str.slice(i, i + 4).toLowerCase();
+            if ((word4 === "sqrt" || word4 === "cbrt") && !/[a-zA-Z]/.test(str[i + 4] || "")) {
+                tokens.push({ type: "FUNC", value: word4 });
                 i += 4;
             } else {
                 tokens.push({ type: "IDENT", value: ch });
@@ -413,10 +452,6 @@ function tokenize(str) {
         throw new Error(`Неизвестный символ «${ch}»`);
     }
     return tokens;
-}
-
-function canEndOperand(tok) {
-    return tok && (tok.type === "NUM" || tok.type === "IDENT" || tok.type === ")");
 }
 
 function canStartOperand(tok) {
@@ -527,6 +562,22 @@ function parseExpression(str) {
             const sqrtVar = Poly.var(`${SQRT_PREFIX}${rad}`);
             return RatExpr.fromPoly(sqrtVar.mul(Poly.const(factor)));
         }
+        if (tok.type === "FUNC" && tok.value === "cbrt") {
+            consume();
+            consume("(");
+            const arg = parseAddSub();
+            consume(")");
+            if (!arg.den.isConstant() || !arg.num.isConstant()) {
+                throw new Error("Под корнем должно быть число");
+            }
+            const val = arg.num.constValue();
+            if (val.isZero()) return RatExpr.fromPoly(Poly.zero());
+            const { coeff, rad } = simplifyIntCbrt(val.n * val.d * val.d);
+            if (rad === 1n) {
+                return RatExpr.fromPoly(Poly.const(new Frac(coeff, val.d)));
+            }
+            throw new Error("Иррациональный кубический корень в выражениях не поддерживается");
+        }
         if (tok.type === "(") {
             consume("(");
             const inner = parseAddSub();
@@ -541,6 +592,95 @@ function parseExpression(str) {
         throw new Error(`Лишний символ «${tokens[pos].value}»`);
     }
     return res;
+}
+
+// ===== ЧИСЛЕННОЕ УТОЧНЕНИЕ И ФОРМАТИРОВАНИЕ КОРНЕЙ КУБИЧЕСКОГО УРАВНЕНИЯ =====
+function formatApprox(x) {
+    if (Math.abs(x) < 1e-11) return "0";
+    const nearInt = Math.round(x);
+    if (Math.abs(x - nearInt) < 1e-10) return nearInt.toString();
+    const rounded = Number(x.toFixed(4));
+    return `≈ ${rounded}`;
+}
+
+function solveCubicIrrational(aBig, bBig, cBig, dBig) {
+    // 1. Чистое кубическое уравнение: a*x^3 + d = 0 -> x^3 = -d/a
+    if (bBig === 0n && cBig === 0n) {
+        const rhs = new Frac(-dBig, aBig);
+        if (rhs.isZero()) return ["0"];
+        const { coeff, rad } = simplifyIntCbrt(rhs.n * rhs.d * rhs.d);
+        const factor = new Frac(coeff, rhs.d);
+        if (rad === 1n) return [factor.toString(true)];
+
+        const approx = Math.cbrt(rhs.toNumber());
+        const absCoeff = bigAbs(factor.n);
+        const sign = factor.n < 0n ? "-" : "";
+        const cStr = absCoeff === 1n ? `∛${rad}` : `${absCoeff}∛${rad}`;
+        const exactStr = factor.d === 1n ? `${sign}${cStr}` : `${sign}${cStr}/${factor.d}`;
+        return [`${exactStr} (${formatApprox(approx)})`];
+    }
+
+    // 2. Общее кубическое уравнение a*x^3 + b*x^2 + c*x + d = 0 (формула Кардано / Виета)
+    const a = Number(aBig);
+    const b = Number(bBig);
+    const c = Number(cBig);
+    const d = Number(dBig);
+
+    const b1 = b / a;
+    const c1 = c / a;
+    const d1 = d / a;
+
+    // Приводим к неполному виду t^3 + p*t + q = 0, где x = t - b1/3
+    const p = c1 - (b1 * b1) / 3;
+    const q = (2 * b1 * b1 * b1) / 27 - (b1 * c1) / 3 + d1;
+    const shift = b1 / 3;
+
+    const delta = (q * q) / 4 + (p * p * p) / 27;
+    let rawRoots = [];
+
+    if (delta > 1e-12) {
+        const sqrtDelta = Math.sqrt(delta);
+        const u = Math.cbrt(-q / 2 + sqrtDelta);
+        const v = Math.cbrt(-q / 2 - sqrtDelta);
+        rawRoots = [u + v - shift];
+    } else if (Math.abs(delta) <= 1e-12) {
+        if (Math.abs(q) < 1e-12) {
+            rawRoots = [-shift];
+        } else {
+            const u = Math.cbrt(-q / 2);
+            rawRoots = [2 * u - shift, -u - shift];
+        }
+    } else {
+        const r = Math.sqrt(-p / 3);
+        const cosArg = Math.max(-1, Math.min(1, (-q / 2) / (r * r * r)));
+        const phi = Math.acos(cosArg);
+        rawRoots = [
+            2 * r * Math.cos(phi / 3) - shift,
+            2 * r * Math.cos((phi - 2 * Math.PI) / 3) - shift,
+            2 * r * Math.cos((phi - 4 * Math.PI) / 3) - shift,
+        ];
+    }
+
+    // Уточняем методом Ньютона до максимальной точности
+    const refined = rawRoots.map(x0 => {
+        let x = x0;
+        for (let iter = 0; iter < 5; iter++) {
+            const fx = ((x + b1) * x + c1) * x + d1;
+            const dfx = (3 * x + 2 * b1) * x + c1;
+            if (Math.abs(dfx) < 1e-14) break;
+            x -= fx / dfx;
+        }
+        return x;
+    }).sort((x, y) => x - y);
+
+    // Убираем дубликаты
+    const unique = [];
+    for (const r of refined) {
+        if (!unique.some(prev => Math.abs(prev - r) < 1e-8)) {
+            unique.push(r);
+        }
+    }
+    return unique.map(formatApprox);
 }
 
 // ===== РЕШЕНИЕ УРАВНЕНИЙ =====
@@ -568,13 +708,13 @@ function solveUnivariatePoly(poly, varName) {
         for (let i = 0; i <= deg; i++) coeffs[i] = -coeffs[i];
     }
 
-    // Линейное уравнение: bx + c = 0
+    // 1 степень: bx + c = 0
     if (deg === 1) {
         const root = new Frac(-coeffs[0], coeffs[1]);
         return [root.toString(true)];
     }
 
-    // Квадратное уравнение: ax^2 + bx + c = 0
+    // 2 степень (квадратное): ax^2 + bx + c = 0
     if (deg === 2) {
         const a = coeffs[2];
         const b = coeffs[1];
@@ -611,9 +751,10 @@ function solveUnivariatePoly(poly, varName) {
         return [`(${bPrime} - ${kStr})/${dPrime}`, `(${bPrime} + ${kStr})/${dPrime}`];
     }
 
-    // Высшие степени: выносим x^k и ищем рациональные корни
+    // 3 степень и выше: сначала ищем все рациональные корни
     const roots = [];
     let p = poly;
+
     while (p.degree(varName) > 2) {
         const c0 = p.evalAt(varName, new Frac(0n)).constValue();
         let foundRoot = null;
@@ -621,7 +762,6 @@ function solveUnivariatePoly(poly, varName) {
         if (c0.isZero()) {
             foundRoot = new Frac(0n);
         } else {
-            // Пробуем делители свободного члена и старшего коэффициента
             const degCur = p.degree(varName);
             let lcm = 1n;
             for (const c of p.terms.values()) lcm = bigLcm(lcm, c.d);
@@ -629,20 +769,24 @@ function solveUnivariatePoly(poly, varName) {
             const cConst = bigAbs((c0.n * lcm) / c0.d);
 
             const divs = (n) => {
-                const res = [];
-                for (let d = 1n; d * d <= n && res.length < 64; d++) {
+                const small = [];
+                const large = [];
+                for (let d = 1n; d * d <= n && d <= 50000n; d++) {
                     if (n % d === 0n) {
-                        res.push(d);
-                        if (d * d !== n) res.push(n / d);
+                        small.push(d);
+                        if (d * d !== n) large.push(n / d);
                     }
                 }
-                return res;
+                return [...small, ...large.reverse()];
             };
 
             const pDivs = divs(cConst);
             const qDivs = divs(cLead);
+            let checks = 0;
+
             outer: for (const pv of pDivs) {
                 for (const qv of qDivs) {
+                    if (++checks > 4000) break outer;
                     for (const sign of [1n, -1n]) {
                         const cand = new Frac(sign * pv, qv);
                         if (p.evalAt(varName, cand).isZero()) {
@@ -657,7 +801,7 @@ function solveUnivariatePoly(poly, varName) {
         if (!foundRoot) break;
         roots.push(foundRoot.toString(true));
 
-        // Делим многочлен на (x - foundRoot)
+        // Делим многочлен на (x - foundRoot) по схеме Горнера
         const dCur = p.degree(varName);
         const curCoeffs = Array(dCur + 1).fill(new Frac(0n));
         for (const [k, c] of p.terms.entries()) {
@@ -680,9 +824,20 @@ function solveUnivariatePoly(poly, varName) {
         p = new Poly(nextMap);
     }
 
-    if (p.degree(varName) > 0 && p.degree(varName) <= 2) {
+    const remDeg = p.degree(varName);
+    if (remDeg > 0 && remDeg <= 2) {
         roots.push(...solveUnivariatePoly(p, varName));
+    } else if (remDeg === 3) {
+        // Если кубический многочлен не имеет рациональных корней — решаем аналитически/численно
+        let lcm = 1n;
+        for (const c of p.terms.values()) lcm = bigLcm(lcm, c.d);
+        const getC = (exp) => {
+            const c = p.terms.get(exp === 0 ? "" : `${varName}^${exp}`);
+            return c ? (c.n * lcm) / c.d : 0n;
+        };
+        roots.push(...solveCubicIrrational(getC(3), getC(2), getC(1), getC(0)));
     }
+
     return [...new Set(roots)];
 }
 
@@ -719,8 +874,8 @@ function solveMath(rawText) {
                 const rawRoots = solveUnivariatePoly(num, v);
                 // Проверка ОДЗ (знаменатель не должен обращаться в ноль)
                 const validRoots = rawRoots.filter(rStr => {
+                    if (rStr.includes("√") || rStr.includes("∛") || rStr.includes("≈")) return true;
                     const plain = rStr.split(" ")[0];
-                    if (plain.includes("√")) return true;
                     const frac = plain.includes("/")
                         ? new Frac(...plain.split("/").map(BigInt))
                         : new Frac(BigInt(plain));
@@ -764,11 +919,8 @@ function solveMath(rawText) {
 
         if (expr.den.isConstant() && vars.length === 0) {
             const val = expr.num.constValue();
-            if (!val.isZero() || expr.num.isZero()) {
-                // Если нет корней √, выводим дробь со смешанным видом
-                if (expr.num.isConstant()) {
-                    return `Ответ: ${val.toString(true)}`;
-                }
+            if (expr.num.isConstant()) {
+                return `Ответ: ${val.toString(true)}`;
             }
         }
 
