@@ -4,59 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OptiPotato 1.19.2 — TLC zekapro509</title>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style.css">
     <style>
-        .optipotato-header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .optipotato-icon {
-            font-size: 48px;
-            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
-        }
         .mod-list {
-            background-color: #f5f5f5;
-            padding: 25px;
-            border-radius: 20px;
-            text-align: left;
             max-width: 600px;
             margin: 20px auto;
-            border: 1px solid #e0e0e0;
+            padding: 25px;
+            text-align: left;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
         }
+
         .mod-list h3 {
-            color: #000000;
-            margin-top: 0;
             margin-bottom: 15px;
             font-weight: 700;
             font-size: 22px;
         }
-        .note {
-            font-size: 13px;
-            color: #999999;
-            margin-top: 10px;
-            font-style: italic;
+
+        .mod-list code {
+            display: block;
+            padding: 12px;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+            background-color: var(--surface-code);
+            border-radius: 12px;
         }
     </style>
 </head>
 <body>
-    <a href="../" class="back-btn" aria-label="Назад">←</a>
+    <a href="../" class="back-btn" title="Назад" aria-label="Назад">←</a>
 
-    <div class="optipotato-header">
-        <h1>OptiPotato</h1>
-    </div>
+    <h1>OptiPotato</h1>
     <p>Оптимизационная сборка для Minecraft 1.19.2 (Fabric)<br>Увеличивает FPS и стабильность игры</p>
 
     <div class="winpe-info">
-        <div class="winpe-version">
+        <section class="winpe-version">
             <h3>Версия: 1.2</h3>
             <p>Minecraft: 1.19.2</p>
             <p>Загрузчик: Fabric</p>
-        </div>
-        <div class="winpe-features">
+        </section>
+
+        <section class="winpe-features">
             <h3>Моды в составе:</h3>
             <ul>
                 <li>Fabric API</li>
@@ -70,23 +59,26 @@
                 <li>LogicalZoom</li>
                 <li>FerriteCore</li>
                 <li>ModernFix</li>
-                <li>LambDymamicLights</li>
+                <li>LambDynamicLights</li>
             </ul>
-        </div>
+        </section>
     </div>
 
-    <div class="mod-list">
+    <section class="mod-list">
         <h3>Рекомендуемые JVM аргументы:</h3>
-        <code style="font-size: 12px; word-break: break-all; display: block; background: #e8e8e8; padding: 12px; border-radius: 12px;">-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=50 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch</code>
-    </div>
+        <code>-XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=50 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch</code>
+    </section>
 
     <div class="download-section">
-        <a href="https://drive.google.com/file/d/1c4txeER44b-BQOwhutn7zqTAyO7DfZHV/view?usp=drivesdk" class="btn" target="_blank">
+        <a
+            href="https://drive.google.com/file/d/1c4txeER44b-BQOwhutn7zqTAyO7DfZHV/view?usp=drivesdk"
+            class="btn"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
             Скачать OptiPotato
         </a>
         <p class="note">Ссылка на Google Drive</p>
     </div>
-
-    <script src="../js/browser-check.js"></script>
 </body>
 </html>
