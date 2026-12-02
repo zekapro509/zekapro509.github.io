@@ -273,7 +273,7 @@ p {
     color: inherit;
     background-color: var(--surface);
     border: 2px solid var(--border);
-    border-radius: 20px;
+    border-radius: 9999px;
     outline: none;
     transition: border-color 0.3s ease, background-color 0.3s ease;
 }
@@ -378,6 +378,10 @@ p {
         width: 240px;
         padding: 12px 20px;
         font-size: 18px;
+    }
+
+    .calc-input {
+        border-radius: 50px;
     }
 
     .winpe-version h3,
