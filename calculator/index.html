@@ -4,12 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Профессиональный калькулятор — TLC zekapro509</title>
-    <!-- Если style.css лежит в той же папке calculator, замени ../style.css на ./style.css -->
     <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-
-    <a href="../" class="back-btn" title="Назад">←</a>
+    <a href="../" class="back-btn" title="Назад" aria-label="Назад">←</a>
 
     <h1>Профессиональный калькулятор</h1>
     <p>Раскрывает скобки, приводит подобные, считает дроби и решает уравнения.</p>
@@ -19,21 +17,24 @@
             type="text"
             id="expr-input"
             class="calc-input"
-            placeholder="Введите пример:"
+            placeholder="Введите пример или уравнение"
+            aria-label="Введите пример или уравнение"
             autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
         >
 
         <div class="buttons">
             <button type="button" id="solve-btn" class="btn">Решить</button>
         </div>
 
-        <div id="result-box" class="news-item calc-result">
+        <div class="news-item calc-result">
             <h3>Результат:</h3>
-            <p id="result-text">Введите пример, и нажмите «Решить».</p>
+            <p id="result-text" aria-live="polite">Введите пример и нажмите «Решить».</p>
         </div>
     </div>
 
-    <script src="./calculator.js"></script>
-
+    <script src="calculator.js" defer></script>
 </body>
 </html>
