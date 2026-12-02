@@ -4,33 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Об OptiPotato — TLC zekapro509</title>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../style.css">
     <style>
         .info-list {
             padding-left: 20px;
-            margin: 10px 0 0 0;
-            color: #333333;
+            margin-top: 10px;
+            color: var(--text-muted);
             font-size: 16px;
             line-height: 1.6;
         }
+
         .info-list li {
             margin-bottom: 8px;
         }
-        .compare-img {
-            width: 100%;
-            height: auto;
-            border-radius: 12px;
-            border: 1px solid #e0e0e0;
-            margin-top: 12px;
-            display: block;
+
+        .info-list li:last-child {
+            margin-bottom: 0;
         }
-        .img-caption {
-            font-size: 14px !important;
-            color: #666666 !important;
-            margin-top: 10px !important;
+
+        .compare-img {
+            display: block;
+            width: 100%;
+            margin-top: 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .news-item .img-caption {
+            margin-top: 10px;
+            font-size: 14px;
+            color: var(--text-subtle);
             text-align: center;
         }
+
+        .bottom-nav {
+            margin-top: 30px;
+        }
+
         @media (max-width: 480px) {
             .info-list {
                 font-size: 14px;
@@ -39,11 +49,12 @@
     </style>
 </head>
 <body>
-    <a href="../" class="back-btn" aria-label="Назад">←</a>
+    <a href="../" class="back-btn" title="Назад" aria-label="Назад">←</a>
+
     <h1>Об OptiPotato</h1>
     <p>Оригинальная оптимизационная сборка для Minecraft</p>
 
-    <div class="news-item">
+    <section class="news-item">
         <h3>Что такое OptiPotato?</h3>
         <p>
             <strong>OptiPotato</strong> — это лёгкая оптимизационная сборка от энтузиаста <strong>TLC zekapro509</strong> (выходит с мая 2026 года). Она создана для того, чтобы выжать максимум FPS и стабильный фреймтайм без лишних модов, которые перегружают процессор.
@@ -53,37 +64,43 @@
             <li><strong>Привычные функции OptiFine:</strong> поддержка шейдеров (Iris), зум (LogicalZoom), расширенные настройки (Reese's Sodium Options + Sodium Extra) и динамическое освещение от факелов в руке (LambDynamicLights).</li>
             <li><strong>Готовые JVM-аргументы:</strong> в комплекте идут проверенные флаги памяти для устранения микрофризов.</li>
         </ul>
-    </div>
+    </section>
 
-    <div class="news-item">
+    <section class="news-item">
         <h3>Сравнение FPS: Vanilla 1.18.2 vs. OptiPotato 1.18.2</h3>
         <p>
             Разница в производительности на одном и том же мире и одинаковых настройках графики (чистый Minecraft 1.18.2 против OptiPotato):
         </p>
-        <img src="file.png" alt="Сравнение FPS Vanilla и OptiPotato" class="compare-img">
+        <img
+            src="file.png"
+            alt="Сравнение FPS Vanilla и OptiPotato"
+            class="compare-img"
+            loading="lazy"
+            decoding="async"
+        >
         <p class="img-caption">Скриншот экрана отладки F3: Vanilla и OptiPotato</p>
-    </div>
+    </section>
 
-    <div class="news-item">
+    <section class="news-item">
         <h3>Чистые моды только с Modrinth и CurseForge</h3>
         <p>
             Все моды в составе OptiPotato были взяты <strong>исключительно с официальных площадок — Modrinth и CurseForge</strong>, а не с каких-то левых или сомнительных сайтов. Внутри архивов лежат только оригинальные файлы от авторов модов без посторонних изменений.
         </p>
-    </div>
+    </section>
 
-    <div class="news-item">
+    <section class="news-item">
         <h3>Почему эта сборка отлично подходит?</h3>
         <p>
             Во многие сборки пихают по 40–50 модов подряд, из-за чего слабые устройства начинают задыхаться от нагрузки на процессор и долгих загрузок. <strong>OptiPotato работает иначе — и поэтому отлично подходит:</strong>
         </p>
         <ul class="info-list">
             <li><strong>Для слабых ПК и старых ноутбуков:</strong> снижает потребление оперативной памяти и убирает просадки кадров даже на системах с 4–6 ГБ ОЗУ.</li>
-            <li><strong>Для мобильных лаунчеров (Pojav, Zalith, MJ, и т.д.):</strong> минимальная нагрузка на CPU позволяет выжимать стабильный, высокий FPS даже на бюджетных смартфонах.</li>
+            <li><strong>Для мобильных лаунчеров (Pojav, Zalith, MJ и т.д.):</strong> минимальная нагрузка на CPU позволяет выжимать стабильный, высокий FPS даже на бюджетных смартфонах.</li>
             <li><strong>Для комфортной игры и шейдеров:</strong> клиент запускается за считанные секунды, плавно прогружает чанки и позволяет запускать лёгкие шейдеры там, где обычный Minecraft выдавал слайд-шоу.</li>
         </ul>
-    </div>
+    </section>
 
-    <div class="buttons" style="margin-top: 30px;">
+    <div class="buttons bottom-nav">
         <a href="../" class="btn">Назад</a>
     </div>
 </body>
