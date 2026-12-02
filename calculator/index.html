@@ -3,20 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Проффесиональный калькулятор — TLC zekapro509</title>
+    <title>Профессиональный калькулятор — TLC zekapro509</title>
     <!-- Если style.css лежит в той же папке calculator, замени ../style.css на ./style.css -->
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://pyscript.net/releases/2024.11.1/core.css">
-    <script type="module" src="https://pyscript.net/releases/2024.11.1/core.js"></script>
 </head>
 <body>
 
     <a href="../" class="back-btn" title="Назад">←</a>
 
-    <h1>Проффесиональный калькулятор</h1>
+    <h1>Профессиональный калькулятор</h1>
     <p>Раскрывает скобки, приводит подобные, считает дроби и решает уравнения.</p>
-
-    <p id="status" class="loading">Загрузка Python и SymPy (5–10 сек)...</p>
 
     <div class="calc-box">
         <input
@@ -28,7 +24,7 @@
         >
 
         <div class="buttons">
-            <button type="button" class="btn" py-click="solve_web">Решить</button>
+            <button type="button" id="solve-btn" class="btn">Решить</button>
         </div>
 
         <div id="result-box" class="news-item calc-result">
@@ -37,7 +33,7 @@
         </div>
     </div>
 
-    <script type="py" src="./main.py" config='{"packages":["sympy"]}'></script>
+    <script src="./calculator.js"></script>
 
 </body>
 </html>
