@@ -4,58 +4,73 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Новости — TLC zekapro509</title>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-    <a href="../" class="back-btn" aria-label="Назад">←</a>
+    <a href="../" class="back-btn" title="Назад" aria-label="Назад">←</a>
 
     <h1>Новости</h1>
 
-    <div id="news-container">
+    <main id="news-container" aria-live="polite">
         <p class="loading">Загрузка...</p>
-    </div>
+    </main>
 
     <script>
-        function loadNews() {
-            var container = document.getElementById('news-container');
-            
-            fetch('news.json?t=' + Date.now())
-                .then(function(response) {
-                    if (!response.ok) throw new Error('HTTP error: ' + response.status);
-                    return response.json();
-                })
-                .then(function(data) {
-                    if (data.news && data.news.length > 0) {
-                        // Сортировка по дате ДД.ММ.ГГГГ (новые сверху)
-                        data.news.sort(function(a, b) {
-                            var partsA = a.date.split('.');
-                            var partsB = b.date.split('.');
-                            var dateA = new Date(partsA[2], partsA[1] - 1, partsA[0]);
-                            var dateB = new Date(partsB[2], partsB[1] - 1, partsB[0]);
-                            return dateB - dateA;
-                        });
-                        
-                        container.innerHTML = '';
-                        
-                        data.news.forEach(function(item) {
-                            var article = document.createElement('article');
-                            article.className = 'news-item';
-                            
-                            article.innerHTML = '<h3>' + item.date + ' — ' + item.title + '</h3>' +
-                                             '<p>' + item.content + '</p>';
-                            container.appendChild(article);
-                        });
-                    } else {
-                        container.innerHTML = '<p>Новостей пока нет</p>';
-                    }
-                })
-                .catch(function(error) {
-                    console.error('Ошибка загрузки новостей:', error);
-                    container.innerHTML = '<p>Не удалось загрузить новости</p>';
-                });
+        function parseRuDate(dateStr) {
+            if (typeof dateStr !== 'string') return 0;
+            const [day, month, year] = dateStr.split('.').map(Number);
+            if (!day || !month || !year) return 0;
+            return new Date(year, month - 1, day).getTime();
         }
-        
+
+        async function loadNews() {
+            const container = document.getElementById('news-container');
+
+            try {
+                const response = await fetch(`news.json?t=${Date.now()}`);
+                if (!response.ok) {
+                    throw new Error(`HTTP error: ${response.status}`);
+                }
+
+                const data = await response.json();
+                const newsList = Array.isArray(data?.news) ? data.news : [];
+
+                if (newsList.length === 0) {
+                    const emptyMsg = document.createElement('p');
+                    emptyMsg.textContent = 'Новостей пока нет';
+                    container.replaceChildren(emptyMsg);
+                    return;
+                }
+
+                const sortedNews = [...newsList].sort(
+                    (a, b) => parseRuDate(b.date) - parseRuDate(a.date)
+                );
+
+                const fragment = document.createDocumentFragment();
+
+                for (const item of sortedNews) {
+                    const article = document.createElement('article');
+                    article.className = 'news-item';
+
+                    const title = document.createElement('h3');
+                    title.textContent = item.date ? `${item.date} — ${item.title}` : item.title;
+
+                    const content = document.createElement('p');
+                    content.textContent = item.content;
+
+                    article.append(title, content);
+                    fragment.appendChild(article);
+                }
+
+                container.replaceChildren(fragment);
+            } catch (error) {
+                console.error('Ошибка загрузки новостей:', error);
+                const errorMsg = document.createElement('p');
+                errorMsg.textContent = 'Не удалось загрузить новости';
+                container.replaceChildren(errorMsg);
+            }
+        }
+
         loadNews();
     </script>
 </body>
