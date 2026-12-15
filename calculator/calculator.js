@@ -584,7 +584,10 @@ function cleanInput(text) {
     for (const mulSign of ["•", "·", "∙", "×"]) {
         s = s.replaceAll(mulSign, "*");
     }
-    s = s.replaceAll(":", "/").replaceAll("**", "^");
+    for (const divSign of [":", "÷"]) {
+        s = s.replaceAll(divSign, "/");
+    }
+    s = s.replaceAll("**", "^");
     s = s.replaceAll("−", "-").replaceAll("–", "-").replaceAll("—", "-");
     s = s.replaceAll("х", "x").replaceAll("Х", "X")
          .replaceAll("у", "y").replaceAll("У", "Y");
