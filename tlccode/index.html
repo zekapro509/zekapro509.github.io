@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О tlcCode — TLC zekapro509</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .info-list {
+            padding-left: 20px;
+            margin-top: 10px;
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .info-list li {
+            margin-bottom: 8px;
+        }
+
+        .info-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .format-group {
+            margin-top: 16px;
+        }
+
+        .format-group:first-of-type {
+            margin-top: 10px;
+        }
+
+        .format-group h4 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .format-group p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.55;
+        }
+
+        .bottom-nav {
+            margin-top: 30px;
+        }
+
+        @media (max-width: 480px) {
+            .info-list {
+                font-size: 14px;
+            }
+
+            .format-group p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="../" class="back-btn" title="Назад" aria-label="Назад">←</a>
+
+    <h1>О tlcCode</h1>
+    <p>Мобильная IDE с открытым исходным кодом от TLC zekapro509</p>
+
+    <section class="news-item">
+        <h3>Что такое tlcCode?</h3>
+        <p>
+            <strong>tlcCode</strong> — это полноценная мобильная среда разработки (IDE) с открытым исходным кодом, созданная для написания, редактирования и тестирования кода прямо на смартфоне без привязки к ПК[span_0](start_span)[span_0](end_span).
+        </p>
+        <ul class="info-list">
+            <li><strong>Полноценная мобильная IDE:</strong> работа с проектами, файлами и директориями прямо на устройстве.</li>
+            <li><strong>Открытый исходный код:</strong> прозрачная архитектура, свободный доступ к исходникам и возможность вносить вклад в развитие.</li>
+            <li><strong>Живой предпросмотр в WebView:</strong> мгновенный запуск HTML-страниц с автоматической сборкой подключённых стилей и скриптов.</li>
+            <li><strong>Интеллектуальная подсветка синтаксиса:</strong> распознавание конструкций для десятков языков программирования, разметки и конфигураций.</li>
+            <li><strong>Файлы без расширения:</strong> корректная работа со служебными файлами проектов (<code>Makefile</code>, <code>Dockerfile</code>, <code>.gitignore</code> и др.)[span_1](start_span)[span_1](end_span).</li>
+        </ul>
+    </section>
+
+    <section class="news-item">
+        <h3>Поддерживаемые языки и форматы</h3>
+        <p>
+            Редактор автоматически определяет тип файла и применяет соответствующие правила подсветки синтаксиса[span_2](start_span)[span_2](end_span).
+        </p>
+
+        <div class="format-group">
+            <h4>Веб-разработка и разметка</h4>
+            <p>Теги, атрибуты, сущности, компоненты и комментарии:</p>
+            <ul class="info-list">
+                <li><strong>HTML:</strong> <code>.html</code>, <code>.htm</code> (включая живой предпросмотр в WebView с автосборкой стилей и скриптов).</li>
+                <li><strong>XML / XHTML:</strong> <code>.xml</code>, <code>.xhtml</code>.</li>
+                <li><strong>Векторная графика:</strong> <code>.svg</code>[span_3](start_span)[span_3](end_span).</li>
+            </ul>
+        </div>
+
+        <div class="format-group">
+            <h4>Стили и структурированные данные</h4>
+            <p>Свойства, селекторы, HEX-цвета, единицы измерения и ключи:</p>
+            <ul class="info-list">
+                <li><strong>CSS:</strong> <code>.css</code>.</li>
+                <li><strong>Препроцессоры стилей:</strong> <code>.scss</code>, <code>.sass</code>, <code>.less</code>.</li>
+                <li><strong>JSON:</strong> <code>.json</code>[span_4](start_span)[span_4](end_span).</li>
+            </ul>
+        </div>
+
+        <div class="format-group">
+            <h4>Языки программирования</h4>
+            <p>Ключевые слова, управляющие конструкции, типы, функции, константы, числа, строки, escape-последовательности, директивы препроцессора и комментарии:</p>
+            <ul class="info-list">
+                <li><strong>Java / Kotlin / JVM:</strong> <code>.java</code>, <code>.kt</code>, <code>.kts</code>, <code>.groovy</code>, <code>.gradle</code>.</li>
+                <li><strong>C / C++:</strong> <code>.c</code>, <code>.h</code>, <code>.cpp</code>, <code>.cc</code>, <code>.cxx</code>, <code>.hpp</code>, <code>.hh</code>, <code>.hxx</code>.</li>
+                <li><strong>JavaScript / TypeScript:</strong> <code>.js</code>, <code>.mjs</code>, <code>.cjs</code>, <code>.jsx</code>, <code>.ts</code>, <code>.tsx</code>.</li>
+                <li><strong>Python:</strong> <code>.py</code>, <code>.pyw</code>.</li>
+                <li><strong>Rust, Go, C#, Swift, Dart, PHP, Ruby:</strong> <code>.rs</code>, <code>.go</code>, <code>.cs</code>, <code>.swift</code>, <code>.dart</code>, <code>.php</code>, <code>.rb</code>[span_5](start_span)[span_5](end_span).</li>
+            </ul>
+        </div>
+
+        <div class="format-group">
+            <h4>Конфигурации, скрипты и документация</h4>
+            <p>Ключи, параметры, команды, комментарии и разметка:</p>
+            <ul class="info-list">
+                <li><strong>Markdown:</strong> <code>.md</code>.</li>
+                <li><strong>Текстовые файлы и логи:</strong> <code>.txt</code>, <code>.log</code>, <code>.csv</code>.</li>
+                <li><strong>Shell-скрипты:</strong> <code>.sh</code>, <code>.bash</code>, <code>.zsh</code>.</li>
+                <li><strong>Базы данных:</strong> <code>.sql</code>.</li>
+                <li><strong>Конфигурации:</strong> <code>.yaml</code>, <code>.yml</code>, <code>.toml</code>, <code>.ini</code>, <code>.conf</code>, <code>.env</code>.</li>
+                <li><strong>Системы сборки и служебные файлы:</strong> <code>.mk</code>, <code>.cmake</code>, а также файлы без расширения (<code>Makefile</code>, <code>Dockerfile</code>, <code>.gitignore</code> и др.)[span_6](start_span)[span_6](end_span).</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="news-item">
+        <h3>Лицензия и вклад в развитие</h3>
+        <p>
+            <strong>tlcCode</strong> распространяется как проект с открытым исходным кодом. Вы можете изучать архитектуру приложения, предлагать улучшения, сообщать об ошибках и участвовать в развитии мобильной IDE[span_7](start_span)[span_7](end_span).
+        </p>
+    </section>
+
+    <div class="buttons bottom-nav">
+        <a href="../" class="btn">Назад</a>
+    </div>
+</body>
+</html>
