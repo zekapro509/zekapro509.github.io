@@ -297,6 +297,63 @@ p {
     border-radius: 6px;
 }
 
+/* ===== СПИСКИ И КОНТЕНТ ВНУТРИ КАРТОЧЕК ===== */
+.news-item p,
+.news-item li {
+    text-align: left;
+    word-spacing: normal;
+    hyphens: none;
+    overflow-wrap: anywhere;
+}
+
+.news-item code {
+    padding: 1px 5px;
+    font-size: 0.88em;
+    letter-spacing: -0.02em;
+    background-color: var(--surface-code);
+    border-radius: 6px;
+}
+
+.info-list {
+    padding-left: 20px;
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.info-list li {
+    margin-bottom: 8px;
+}
+
+.info-list li:last-child {
+    margin-bottom: 0;
+}
+
+.format-group {
+    margin-top: 16px;
+}
+
+.format-group:first-of-type {
+    margin-top: 10px;
+}
+
+.format-group h4 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+.format-group p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.bottom-nav {
+    margin-top: 30px;
+}
+
 /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
 @media (max-width: 768px) {
     .back-btn {
@@ -387,5 +444,10 @@ p {
     .winpe-version h3,
     .winpe-features h3 {
         font-size: 18px;
+    }
+
+    .info-list,
+    .format-group p {
+        font-size: 14px;
     }
 }
